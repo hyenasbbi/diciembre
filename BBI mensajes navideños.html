@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BBI mensajes navideños</title>
+<meta name="claude:search" content="Biblioteca de mensajes de venta navideños para copiar y enviar a prospectos, en español e inglés. Se filtra por tipo de plan (views, paquetes de views, seguidores y listas de servicios) y cada mensaje tiene un botón para copiarlo. Estilo de marca negro y blanco con degradé naranja, magenta y lila, como un catálogo de plantillas de mensajes o un script de ventas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#0F0F10;--line:#262628;--ink:#fff;--soft:#B5B5BA;--or:#FF5A1F;--mg:#E83CE0;--li:#B3C0F7;--cr:#EDE6DC}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Inter Tight',Inter,system-ui,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.02em;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--li);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:radial-gradient(60% 90% at 100% 0%,#FF5A1F 0%,transparent 60%),radial-gradient(55% 80% at 78% 30%,#E83CE0 0%,transparent 65%),radial-gradient(50% 70% at 60% 0%,#B3C0F7 0%,transparent 70%),#000;border-bottom:1px solid var(--line)}
+header .wrap{padding-top:40px;padding-bottom:28px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:500;font-size:14px;margin-bottom:14px}.brand b{font-family:'Inter Tight',sans-serif;font-weight:800;font-size:26px;letter-spacing:-.04em}
+h1{font-size:clamp(34px,5.5vw,52px)}
+h1 em{font-style:normal;font-weight:500}
+.lead{color:#E6E6EA;margin:12px 0 0;max-width:60ch}
+.lang{display:flex;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px}
+.lang button{border:0;background:none;color:#fff;padding:10px 20px;border-radius:999px;min-height:44px;font-weight:600}
+.lang button[aria-pressed=true]{background:#fff;color:#000}
+</style>
+<header>
+<div class="wrap">
+<div>
+<div class="brand"><b>Equipo Hyenas</b>· Ofertas de Navidad y fin de año</div>
+<h1>Mensajes de <em>Navidad</em></h1>
+<p class="lead">Elegí el tipo de plan, copiá el mensaje y cambiá [nombre] y [objetivo] antes de enviarlo.</p>
+</div>
+<div class="lang" role="group" aria-label="Idioma">
+<button id="es" aria-pressed="true">Español</button>
+<button id="en" aria-pressed="false">English</button>
+</div>
+</div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:2;background:rgba(0,0,0,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:12px;padding-bottom:12px}
+nav button{flex:none;border:1px solid var(--line);background:none;color:var(--soft);padding:10px 18px;border-radius:999px;min-height:44px;font-weight:500}
+nav button[aria-pressed=true]{border-color:#fff;color:#000;background:#fff}
+.note{color:var(--soft);font-size:14px;margin:24px 0 0}
+.note b{color:var(--or);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:20px;padding:24px 0 64px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.card h2{font-size:26px}
+.who{color:var(--li);font-size:14px;margin-top:6px}
+.msg{white-space:pre-line;color:var(--ink);font-size:15.5px;flex:1}
+.msg p{margin:0 0 12px}
+.ph{color:#fff;background:rgba(255,90,31,.32);border-radius:4px;padding:0 3px}
+.copy{align-self:stretch;border:0;background:#fff;color:#000;padding:10px 20px;border-radius:999px;min-height:44px;font-weight:600}
+.copy:hover{background:var(--cr)}
+.copy.ok{background:var(--or);color:#fff}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding:24px 0 40px}
+</style>
+<nav aria-label="Tipo de plan"><div class="wrap" id="tabs"></div></nav>
+<main class="wrap">
+<p class="note" id="note"></p>
+<div class="grid" id="grid"></div>
+</main>
+<footer><div class="wrap">Precios y regalos: propuestas internas, confirmar con Tom antes de enviar. Hablar siempre de objetivo de views, nunca de resultado garantizado.</div></footer>
+
+<script>
+{
+const T={
+views:{es:'Views',en:'Views',note:{es:'Mensajes de views sin precio, para abrir la conversación.',en:'View messages without prices, to open the conversation.'}},
+packs:{es:'Paquetes de views',en:'View packages',note:{es:'Con precios de la campaña. <b>Confirmar precios con Tom antes de enviar.</b>',en:'With campaign prices. <b>Confirm prices with Tom before sending.</b>'}},
+followers:{es:'Seguidores',en:'Followers',note:{es:'En [objetivo] va el número al que llegaría la cuenta (por ejemplo, 125K), no cuántos seguidores se venden.',en:'[goal] is the number the account would reach (for example, 125K), not how many followers are sold.'}},
+lists:{es:'Listas de servicios',en:'Service lists',note:{es:'Listas cortas del catálogo Holiday Sale.',en:'Short lists from the Holiday Sale catalog.'}}
+};
+const M=[
+{c:'views',t:{es:'Versión 1 · Navidad',en:'Version 1 · Christmas'},w:{es:'Para cualquier prospecto',en:'Any prospect'},
+es:['¡Hola [nombre]! Llegó la Navidad y queríamos celebrarla a lo grande.','Acabamos de lanzar nuestro Christmas Special, el paquete de visibilidad más potente del año:','6 videos impulsados a 500K views, o 3 videos impulsados a 1M, con todo el soporte de engagement incluido, a un precio especial de fiestas.','Es el momento perfecto para hacer explotar tu contenido antes de que termine el año. ¿Querés que te pase los detalles? 🔥'],
+en:['Hi [name]! Christmas is here and we wanted to celebrate it big.','We just launched our Christmas Special, the most powerful visibility package of the year:','6 videos pushed to 500K views, or 3 videos pushed to 1M, with all the engagement support included, at a special holiday price.','This is the perfect moment to make your content explode before the year ends. Want me to send you the details? 🔥']},
+{c:'views',t:{es:'Versión 2 · Cierre de año',en:'Version 2 · End of year'},w:{es:'Clientes que quieren cerrar el año fuerte',en:'Clients who want to close the year strong'},
+es:['Hola [nombre], ¿cómo va todo?','2026 está por terminar y queremos que nuestros clientes cierren el año con impacto.','Por eso habilitamos nuestro paquete de Fin de Año:','3 videos impulsados a 1M de views, o 6 videos impulsados a 500K, cada uno con el engagement necesario para llegar a ese nivel, todo a un único precio especial.','Cerremos este año con todo y arranquemos 2027 en otro nivel. ¿Te guardo uno?'],
+en:['Hi [name], how\'s everything going?','2026 is almost over, and we want our clients to finish the year with impact.','That\'s why we unlocked our End of Year package:','3 videos boosted to 1M views, or 6 videos boosted to 500K, each one supported with the engagement needed to reach that level, all at one special price.','Let\'s close this year strong and start 2027 on another level. Should I save one for you?']},
+{c:'views',t:{es:'Versión 3 · Regalo de Navidad',en:'Version 3 · Christmas gift'},w:{es:'Clientes y exclientes',en:'Clients and past clients'},
+es:['¡Hola [nombre]! Esta Navidad estamos regalando algo especial.','Todos nuestros paquetes navideños ahora vienen con views extra de regalo, sin costo adicional:','3 videos impulsados a 1M de views, más 500K views extra de regalo, todo a un único precio.','Es nuestra forma de agradecerte por este año. ¿Querés aprovecharlo antes de que terminen las fiestas? ✨'],
+en:['Hi [name]! This Christmas we\'re giving away something special.','Every holiday package now comes with extra views as a gift, at no extra cost:','3 videos pushed to 1M views, plus an extra 500K views on us, all at a single price.','It\'s our way of thanking you for this year. Do you want to take advantage of it before the holidays end? ✨']},
+{c:'views',t:{es:'Versión 4 · Año nuevo',en:'Version 4 · New year'},w:{es:'Los que quieren empezar en enero',en:'Those who want to start in January'},
+es:['¡Hola [nombre]! Espero que estés muy bien.','Año nuevo, nueva visibilidad. Si uno de tus objetivos para 2027 es crecer y que millones vean tu contenido, este es tu momento.','Podés reservar ahora nuestro paquete navideño y arrancar en enero:','6 videos impulsados a 500K views, o 3 videos impulsados a 1M, con soporte completo de engagement, a nuestro precio de fiestas.','Tu 2027 empieza ahora. ¿Querés que te cuente cómo funciona?'],
+en:['Hi [name], hope you\'re doing great!','New year, new visibility. If one of your goals for 2027 is to grow and get your content seen by millions, this is your moment.','You can reserve our Christmas package now and start in January:','6 videos pushed to 500K views, or 3 videos pushed to 1M, with full engagement support, at our holiday price.','Your 2027 starts now. Want me to walk you through it?']},
+{c:'packs',t:{es:'Tipo 1 · Christmas Views Special',en:'Type 1 · Christmas Views Special'},w:{es:'Para cualquier prospecto',en:'Any prospect'},
+es:['¡Hola [nombre]! Ya están disponibles nuestras ofertas navideñas.','Lanzamos paquetes especiales de fiestas para apuntar a millones de views en Reels seleccionados, y pensé en vos porque tu contenido tiene mucho potencial para esta estrategia.','CHRISTMAS VIEWS SPECIAL\n• BOOST — objetivo de 1M de views — $250\n• PREMIUM — objetivo de 3M de views — $450\n• ELITE — objetivo de 5M de views — $750','¿Cuál se ajusta a tus objetivos? Te paso los detalles.'],
+en:['Hi [name]! Our Christmas offers are officially here.','We\'ve launched special holiday packages to target millions of views across selected Reels, and I thought of you because your content has great potential for this strategy.','CHRISTMAS VIEWS SPECIAL\n• BOOST — 1M views target — $250\n• PREMIUM — 3M views target — $450\n• ELITE — 5M views target — $750','Which one fits your goals? I\'ll send you the details.']},
+{c:'packs',t:{es:'Tipo 2 · Christmas Gift',en:'Type 2 · Christmas Gift'},w:{es:'Clientes o exclientes',en:'Clients or past clients'},
+es:['¡Hola [nombre]! Me encantaría que cerremos el año trabajando juntos otra vez.','Esta Navidad les damos algo extra a nuestros clientes: views adicionales sin costo extra.','THE GIFT OF VISIBILITY\n• $300 → 1M + 500K de regalo = objetivo de 1,5M de views\n• $500 → 3M + 500K de regalo = objetivo de 3,5M de views\n• $800 → 5M + 1M de regalo = objetivo de 6M de views','Oferta de fiestas por tiempo limitado. ¿Querés que te reserve una?'],
+en:['Hi [name]! I\'d love for us to finish the year working together again.','This Christmas we\'re giving our clients something extra: additional views at no extra cost.','THE GIFT OF VISIBILITY\n• $300 → 1M + 500K gift = 1.5M views target\n• $500 → 3M + 500K gift = 3.5M views target\n• $800 → 5M + 1M gift = 6M views target','Holiday offer for a limited time. Want me to reserve one for you?']},
+{c:'packs',t:{es:'Tipo 3 · Christmas Starter',en:'Type 3 · Christmas Starter'},w:{es:'Quien no tenía presupuesto',en:'Prospects with a small budget'},
+es:['¡Hola [nombre]! Me acordé de nuestra conversación porque acabamos de lanzar un paquete navideño más accesible.','CHRISTMAS STARTER\n• $100 — objetivo de 200K views\n• $150 — objetivo de 500K views\n• $250 — objetivo de 1M de views','Es una forma simple de probar los resultados en tu contenido antes de que termine el año. ¿Querés probarlo?'],
+en:['Hi [name]! I remembered our previous conversation because we\'ve just launched a more affordable Christmas package.','CHRISTMAS STARTER\n• $100 — 200K views target\n• $150 — 500K views target\n• $250 — 1M views target','It\'s a simple way to test the results on your content before the year ends. Would you like to try it?']},
+{c:'followers',t:{es:'Versión 1 · Cierre de año',en:'Version 1 · End of year'},w:{es:'Profesionales y marcas personales',en:'Professionals and personal brands'},
+es:['¡Hola [nombre]! Espero que estés teniendo un gran diciembre.','Antes de que termine el año, abrimos algunos lugares en nuestro nuevo plan de crecimiento orgánico con audiencia 100% de Estados Unidos.','No se trata de bots ni de esas porquerías que ofrece todo el mundo. Se trata de conseguir seguidores reales y segmentados, que de verdad encajan con tu perfil.','¡Son planes chicos y exclusivos! Por ejemplo, llegar a [objetivo] antes de fin de año.','¿Te cuento más detalles?'],
+en:['Hi [name]! Hope you\'re having a great December.','Before the year ends, we opened a few spots in our new organic growth plan with a 100% US audience.','It\'s not about bots or that garbage everyone offers. It\'s about getting real, targeted followers that actually fit your profile.','Small and exclusive plans! For example, reaching [goal] before the end of the year.','Can I tell you more details?']},
+{c:'followers',t:{es:'Versión 2 · Navidad',en:'Version 2 · Christmas'},w:{es:'Médicos y clínicas',en:'Doctors and clinics'},
+es:['¡Hola [nombre]! Ya casi es Navidad.','Para estas fiestas lanzamos algo especial: un plan de crecimiento enfocado en seguidores reales, auténticos y segmentados de Estados Unidos.','Este plan lo eligen médicos y clínicas porque construye una audiencia que realmente confía en ellos, no números vacíos.','Los lugares para diciembre son limitados. Por ejemplo, podríamos llevar tu perfil a [objetivo] antes de que arranque 2027.','¿Querés que te muestre cómo funciona? 🚀'],
+en:['Hi [name], merry almost Christmas!','This holiday season we\'re launching something special: a growth plan focused on real, authentic and targeted followers from the USA.','This plan is chosen by doctors and clinics because it builds an audience that actually trusts them, not empty numbers.','Spots are limited for December. For example, we could take your profile to [goal] before 2027 starts.','Want me to show you how it works? 🚀']},
+{c:'followers',t:{es:'Versión 3 · Año nuevo',en:'Version 3 · New year'},w:{es:'Los que piensan en 2027',en:'Those planning for 2027'},
+es:['Hola [nombre], ¿cómo va todo?','2027 está a la vuelta de la esquina, y los perfiles que arrancan el año fuerte son los que más crecen.','Estamos trabajando en un nuevo plan de crecimiento orgánico y genuino con audiencia 100% de Estados Unidos, sin bots ni números falsos.','¡Son planes chicos y exclusivos! Por ejemplo, empezar enero en [objetivo] y seguir creciendo desde ahí.','¿Te guardo un lugar antes de que terminen las fiestas?'],
+en:['Hi [name], how\'s everything going?','2027 is around the corner, and the profiles that start the year strong are the ones that grow the most.','We\'re working on a new organic and genuine growth plan with a 100% US audience, no bots, no fake numbers.','Small and exclusive plans! For example, starting January at [goal] and growing from there.','Should I save you a spot before the holidays end?']},
+{c:'lists',t:{es:'Lista 1 · Holiday Sale',en:'List 1 · Holiday Sale'},w:{es:'General, para cualquier prospecto',en:'General, any prospect'},
+es:['HOLIDAY SALE — HASTA 50% OFF','Si alguna vez necesitás:\n• Crecimiento y promoción (todas las plataformas)\n• Artículos de prensa (Forbes, Daily Mail y más)\n• Posicionamiento en Google, ChatGPT y Gemini\n• Recuperación de cuentas y solución de shadowban\n• Páginas web y automatizaciones','Decime cuál te interesa y te paso la oferta navideña. 🎄'],
+en:['HOLIDAY SALE — UP TO 50% OFF','If you ever need:\n• Organic growth & promotion (all platforms)\n• Press articles (Forbes, Daily Mail & more)\n• Google, ChatGPT & Gemini positioning\n• Account recovery & shadowban fix\n• Custom websites & business automations','Let me know which one interests you and I\'ll send you the holiday offer. 🎄']},
+{c:'lists',t:{es:'Lista 2 · End of Year VIP',en:'List 2 · End of Year VIP'},w:{es:'Profesionales que buscan autoridad',en:'Professionals looking for authority'},
+es:['END OF YEAR — VIP OFFERS','Empezá 2027 más fuerte con:\n• Crecimiento y engagement reales (EE. UU. o cualquier país)\n• Promoción de Reels y videos\n• Promociones con celebridades\n• Artículos de prensa (Forbes, Daily Mail y más)\n• Asistencia para verificación en todas las plataformas','Condiciones exclusivas de fiestas por tiempo limitado. ¿Te interesa?'],
+en:['END OF YEAR — VIP OFFERS','Start 2027 stronger with:\n• Real growth & engagement (US or any country)\n• Reels & video promotion\n• Celebrity promotions\n• Press articles (Forbes, Daily Mail & more)\n• Verification assistance on all platforms','Exclusive holiday conditions for a limited time. Interested?']},
+{c:'lists',t:{es:'Lista 3 · Christmas Digital Upgrade',en:'List 3 · Christmas Digital Upgrade'},w:{es:'Cuentas con problemas y empresas',en:'Accounts with issues and businesses'},
+es:['CHRISTMAS DIGITAL UPGRADE — HASTA 50% OFF','Tenemos un equipo especializado en:\n• Recuperación de cuentas deshabilitadas\n• Solución de shadowban (todas las plataformas)\n• Reclamos y cambios autorizados de usernames\n• Páginas web y landing pages a medida\n• Automatizaciones y extensiones de Chrome','Decime qué necesitás y te paso las condiciones navideñas.'],
+en:['CHRISTMAS DIGITAL UPGRADE — UP TO 50% OFF','We have a specialized team for:\n• Recovering disabled accounts\n• Shadowban removal (all platforms)\n• Username claims & authorized swaps\n• Custom websites & landing pages\n• Business automations & Chrome extensions','Just let me know what you need and I\'ll share the holiday conditions.']}
+];
+const UI={es:{copy:'Copiar mensaje',ok:'Copiado'},en:{copy:'Copy message',ok:'Copied'}};
+let lang='es',cat='views';
+try{lang=localStorage.getItem('bbi-lang')||'es';cat=localStorage.getItem('bbi-cat')||'views'}catch(e){}
+if(!T[cat])cat='views';
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const hl=s=>esc(s).replace(/\[[^\]]+\]/g,m=>'<span class="ph">'+m+'</span>');
+const tabs=document.getElementById('tabs'),grid=document.getElementById('grid'),note=document.getElementById('note');
+function draw(){
+document.documentElement.lang=lang;
+document.getElementById('es').setAttribute('aria-pressed',lang==='es');
+document.getElementById('en').setAttribute('aria-pressed',lang==='en');
+tabs.innerHTML=Object.keys(T).map(k=>'<button data-c="'+k+'" aria-pressed="'+(k===cat)+'">'+T[k][lang]+'</button>').join('');
+note.innerHTML=T[cat].note[lang];
+grid.innerHTML=M.map((m,i)=>m.c!==cat?'':'<article class="card"><div><h2>'+esc(m.t[lang])+'</h2><div class="who">'+esc(m.w[lang])+'</div></div><div class="msg">'+m[lang].map(p=>'<p>'+hl(p)+'</p>').join('')+'</div><button class="copy" data-i="'+i+'">'+UI[lang].copy+'</button></article>').join('');
+try{localStorage.setItem('bbi-lang',lang);localStorage.setItem('bbi-cat',cat)}catch(e){}
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;draw()}});
+document.getElementById('es').addEventListener('click',()=>{lang='es';draw()});
+document.getElementById('en').addEventListener('click',()=>{lang='en';draw()});
+grid.addEventListener('click',async e=>{
+const b=e.target.closest('.copy');if(!b)return;
+const text=M[+b.dataset.i][lang].join('\n\n');
+try{await navigator.clipboard.writeText(text)}catch(err){
+const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}ta.remove()}
+b.textContent=UI[lang].ok;b.classList.add('ok');
+setTimeout(()=>{b.textContent=UI[lang].copy;b.classList.remove('ok')},1600);
+});
+draw();
+}
+</script>
+</body>
+</html>
